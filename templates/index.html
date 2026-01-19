@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>公众号文章导出工具</title>
+  <style>
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f6f7fb;
+      padding: 32px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #475569;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 6px;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5f5;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tip {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+    }
+    .error {
+      margin-top: 12px;
+      color: #dc2626;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>公众号文章导出工具</h1>
+    <p>输入 __biz、token 和 Cookie，点击生成即可下载 Word 文件。</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="/run">
+      <label for="biz">__biz</label>
+      <input id="biz" name="biz" placeholder="例如：MzI4MTAwMTAwNQ==" required />
+
+      <label for="token">token</label>
+      <input id="token" name="token" placeholder="例如：123456789" required />
+
+      <label for="cookie">Cookie</label>
+      <textarea id="cookie" name="cookie" rows="4" placeholder="粘贴完整 Cookie" required></textarea>
+
+      <div class="row">
+        <div>
+          <label for="sleep">请求间隔（秒）</label>
+          <input id="sleep" name="sleep" type="number" step="0.1" value="1.5" />
+        </div>
+        <div>
+          <label for="max_articles">最多文章数（0=全部）</label>
+          <input id="max_articles" name="max_articles" type="number" value="0" />
+        </div>
+      </div>
+
+      <button type="submit">生成并下载 Word</button>
+      <div class="tip">仅在拥有授权的账号上使用，并注意 Cookie/Token 会过期。</div>
+    </form>
+  </div>
+</body>
+</html>
